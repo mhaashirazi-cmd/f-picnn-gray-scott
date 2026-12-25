@@ -274,3 +274,4 @@ if __name__ == "__main__":
     fig.colorbar(im, cax=cbar_ax)
     plt.savefig("gray_scott_benchmark_comparison.png", dpi=150, bbox_inches="tight")
     plt.show()
+    
