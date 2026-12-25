@@ -66,7 +66,7 @@ $$\text{RCC} = \frac{T_{\text{model}}}{T_{\text{PINN}}}, \qquad \text{RCESF} = \
 
 * **Top Row (Reference RK4 FDM):** Captures the outward-diffusing reaction ring and hollowing core.
 * **Middle Row (f-PICNN RK4):** Matches the ring radius, hollowing core, and sharp boundaries across all three snapshots.
-* **Bottom Row (Vanilla PINN):** Exhibits spectral bias—captures the central seed but remains nearly frozen in time with faint diagonal artifacts.
+* **Bottom Row (Vanilla PINN):** Exhibits spectral bias—captures the central seed but remains nearly frozen in time with faint diagonal artefacts.
 
 ---
 
