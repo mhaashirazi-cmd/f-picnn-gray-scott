@@ -35,7 +35,7 @@ $$\frac{\partial v}{\partial t} = D_v \nabla^2 v + u v^2 - (F + k)v$$
 
 ## Benchmark Results (Step 200, Species $v$)
 
-Evaluated against the **RK4 FDM reference solver** using Relative $L_2$ error, RMSE, MAE, and computational efficiency metrics (**RCC**, **RCESF**, **RCE**):
+Evaluated against the **RK4 FDM reference solver** using Relative $L_2$ error, root mean squared error (RMSE), mean absolute error (MAE) and computational efficiency metrics (**Relative computational cost (RCC)**, **Relative computational error scale factor (RCESF)**, **Relative computational efficiency (RCE)**):
 
 $$\text{RCC} = \frac{T_{\text{model}}}{T_{\text{PINN}}}, \qquad \text{RCESF} = \frac{\text{Err}_{\text{PINN}}}{\text{Err}_{\text{model}}}, \qquad \text{RCE} = \frac{\text{RCESF}}{\text{RCC}}$$
 
