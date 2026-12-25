@@ -24,9 +24,12 @@ $$\frac{\partial v}{\partial t} = D_v \nabla^2 v + u v^2 - (F + k)v$$
 
 On the domain $\Omega = [0, L] \times [0, L]$ with $L = N\Delta x$, periodic boundary conditions are enforced for both species $u(x, y, t)$ and $v(x, y, t)$ (implemented via circular padding in PyTorch):
 
-$$u(x + L, y, t) = u(x, y, t), \qquad u(x, y + L, t) = u(x, y, t)$$
-
-$$v(x + L, y, t) = v(x, y, t), \qquad v(x, y + L, t) = v(x, y, t)$$
+```math
+\begin{aligned}
+u(x + L, y, t) &= u(x, y, t), \qquad u(x, y + L, t) = u(x, y, t) \\
+v(x + L, y, t) &= v(x, y, t), \qquad v(x, y + L, t) = v(x, y, t)
+\end{aligned}
+```
 ---
 
 ## Architecture & Methodology
@@ -75,3 +78,13 @@ $$\text{RCC} = \frac{T_{\text{model}}}{T_{\text{PINN}}}, \qquad \text{RCESF} = \
 ├── code.py    # PyTorch GPU benchmark (RK4 FDM, PINN, f-PICNN Euler/RK4)
 ├── graphs.png # 3x3 RdBu_r comparison plot
 └── requirements.txt
+
+@article{yuan2024fpicnn,
+  title   = {f-PICNN: A physics-informed convolutional neural network for partial differential equations with space-time domain},
+  author  = {Yuan, Biao and Wang, He and Heitor, Ana and Chen, Xiaohui},
+  journal = {Journal of Computational Physics},
+  volume  = {515},
+  pages   = {113284},
+  year    = {2024},
+  publisher = {Elsevier}
+}
