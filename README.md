@@ -20,7 +20,13 @@ $$\frac{\partial v}{\partial t} = D_v \nabla^2 v + u v^2 - (F + k)v$$
 | Grid $N \times N$ | $64 \times 64$ | Uniform 2D domain ($\Delta x = 1.0$) |
 | $\Delta t$ | $0.5$ | Time step size (200 steps benchmarked) |
 | Boundary Condition | Periodic | Circular padding ($P = 1,\; S = 1$) |
+### Boundary Conditions (Periodic)
 
+On the domain $\Omega = [0, L] \times [0, L]$ with $L = N\Delta x$, periodic boundary conditions are enforced for both species $u(x, y, t)$ and $v(x, y, t)$ (implemented via circular padding in PyTorch):
+
+$$u(x + L, y, t) = u(x, y, t), \qquad u(x, y + L, t) = u(x, y, t)$$
+
+$$v(x + L, y, t) = v(x, y, t), \qquad v(x, y + L, t) = v(x, y, t)$$
 ---
 
 ## Architecture & Methodology
