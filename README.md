@@ -50,7 +50,7 @@ $$\text{RCC} = \frac{T_{\text{model}}}{T_{\text{PINN}}}, \qquad \text{RCESF} = \
 * Both **Euler** and **RK4** run in virtually identical wall-clock time (`~120 s` on a Colab T4 GPU), while RK4 nearly **halves the error** (`0.207` → `0.112`).
 
 ### Visual Comparison (Steps 50, 100, 200)
-![Gray-Scott Benchmark Comparison](gray_scott_benchmark_comparison.png)
+![Gray-Scott Benchmark Comparison](graphs.png)
 
 * **Top Row (Reference RK4 FDM):** Captures the outward-diffusing reaction ring and hollowing core.
 * **Middle Row (f-PICNN RK4):** Matches the ring radius, hollowing core, and sharp boundaries across all three snapshots.
