@@ -6,7 +6,7 @@ import torch.nn.functional as F
 import matplotlib.pyplot as plt
 
 # ---------------------------------------------------------
-# 0. Device & Metrics (Eq. 36, Eqs. 46-48)
+# 0. Device & Metrics
 # ---------------------------------------------------------
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
@@ -26,7 +26,7 @@ def compute_efficiency(t_model, t_pinn, err_model, err_pinn):
 
 
 # ---------------------------------------------------------
-# 1. Fixed 3x3 Laplace Kernel (Eq. 25) & Gray-Scott RHS
+# 1. Fixed 3x3 Laplace Kernel & Gray-Scott RHS
 # ---------------------------------------------------------
 class Laplace2D(nn.Module):
     def __init__(self, dx=1.0):
@@ -58,7 +58,7 @@ def rk4_rhs(state, dt, lap_op, **params):
 
 
 # ---------------------------------------------------------
-# 2. Initial Condition & Optional Gaussian Noise (Appendix C)
+# 2. Initial Condition & Optional Gaussian Noise
 # ---------------------------------------------------------
 def make_ic(N=64, noise_pct=0.0, seed=42):
     torch.manual_seed(seed)
@@ -75,7 +75,7 @@ def make_ic(N=64, noise_pct=0.0, seed=42):
 
 
 # ---------------------------------------------------------
-# 3. Ground-Truth Reference Solver: RK4 FDM (Section 4.1)
+# 3. Ground-Truth Reference Solver: RK4 FDM
 # ---------------------------------------------------------
 @torch.no_grad()
 def solve_reference_rk4(state0, n_steps, dt, lap_op, snap_steps, **params):
@@ -223,7 +223,7 @@ def train_vanilla_pinn(state0, N, T_final, snap_steps, dt,
 
 
 # ---------------------------------------------------------
-# 6. Run Full Benchmark (Tables 9 & 10 style)
+# 6. Run Full Benchmark
 # ---------------------------------------------------------
 if __name__ == "__main__":
     N, dx, dt, n_steps = 64, 1.0, 0.5, 200
@@ -257,13 +257,14 @@ if __name__ == "__main__":
         rcc, rcesf, rce = compute_efficiency(t_m, t_pinn, errs[0], e_pinn[0])
         print(f"{name:<16} | {t_m:7.2f} | {errs[0]:9.2e} | {errs[1]:9.2e} | {errs[2]:9.2e} | {rcc:5.2f} | {rcesf:7.2f} | {rce:7.2f}")
 
-    # Plot using blue-white-red (RdBu_r) colormap matching your reference image
+    # graphical visualization 
     fig, axes = plt.subplots(3, 3, figsize=(11, 9))
     rows = [("Reference (RK4 FDM)", ref_snaps), ("f-PICNN (RK4)", rk4_snaps), ("Vanilla PINN", pinn_snaps)]
     for i, (label, sn) in enumerate(rows):
         for j, s in enumerate(snap_steps):
             im = axes[i, j].imshow(sn[s], cmap="RdBu_r", origin="lower", vmin=0.0, vmax=0.4)
-            axes[i, j].set_title(f"{label} | Step {s}" if i == 0 else f"Step {s}")
+            if i == 0:
+                axes[i, j].set_title(f"Step {s}")
             if j == 0:
                 axes[i, j].set_ylabel(label)
             axes[i, j].set_xticks([])
@@ -274,4 +275,3 @@ if __name__ == "__main__":
     fig.colorbar(im, cax=cbar_ax)
     plt.savefig("gray_scott_benchmark_comparison.png", dpi=150, bbox_inches="tight")
     plt.show()
-    
