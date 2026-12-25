@@ -26,8 +26,11 @@ $$\frac{\partial v}{\partial t} = D_v \nabla^2 v + u v^2 - (F + k)v$$
 ## Architecture & Methodology
 
 * **2-Channel NCU Stack:** `[2, 32, 64, 128, 256, 64, 2]` using `Conv2d(kernel_size=3, stride=1, padding=1, padding_mode="circular")` and `Tanh` activations to preserve spatial grid resolution.
-* **Fixed $3 \times 3$ Laplace Convolution Kernel:**
-$$\nabla^2 \approx \frac{1}{\Delta x^2} \begin{bmatrix} 0 & 1 & 0 \\ 1 & -4 & 1 \\ 0 & 1 & 0 \end{bmatrix}$$
+* **Fixed 3 × 3 Laplace Convolution Kernel:**
+
+```math
+\nabla^2 \approx \frac{1}{\Delta x^2} \begin{bmatrix} 0 & 1 & 0 \\ 1 & -4 & 1 \\ 0 & 1 & 0 \end{bmatrix}
+```
 * **Memory Mechanism:** Model parameters from time step $t$ warm-start step $t+1$ (500 epochs at $t_0$, 100 epochs per subsequent step, Adam $\text{LR} = 10^{-4}$).
 * **Unsupervised Training:** Trained solely on the discretized PDE residual ($\mathrm{MSE}_f$) with no labeled interior reference data. Reference solutions (RK4 FDM) are used **strictly for post-training evaluation**.
 
