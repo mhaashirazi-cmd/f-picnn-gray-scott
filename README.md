@@ -77,7 +77,7 @@ $$\text{RCC} = \frac{T_{\text{model}}}{T_{\text{PINN}}}, \qquad \text{RCESF} = \
 ├── README.md
 ├── code.py              # PyTorch GPU benchmark (RK4 FDM, PINN, f-PICNN Euler/RK4)
 ├── graphs.png           # 3x3 RdBu_r comparison plot
-└── requirements.txt
+└── requirements.txt     # Required libraries in Python
 ```
 
 ---
