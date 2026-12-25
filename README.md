@@ -75,10 +75,16 @@ $$\text{RCC} = \frac{T_{\text{model}}}{T_{\text{PINN}}}, \qquad \text{RCESF} = \
 ```text
 .
 ├── README.md
-├── code.py    # PyTorch GPU benchmark (RK4 FDM, PINN, f-PICNN Euler/RK4)
-├── graphs.png # 3x3 RdBu_r comparison plot
+├── code.py              # PyTorch GPU benchmark (RK4 FDM, PINN, f-PICNN Euler/RK4)
+├── graphs.png           # 3x3 RdBu_r comparison plot
 └── requirements.txt
+```
 
+---
+
+## Citation
+
+```bibtex
 @article{yuan2024fpicnn,
   title   = {f-PICNN: A physics-informed convolutional neural network for partial differential equations with space-time domain},
   author  = {Yuan, Biao and Wang, He and Heitor, Ana and Chen, Xiaohui},
@@ -88,3 +94,4 @@ $$\text{RCC} = \frac{T_{\text{model}}}{T_{\text{PINN}}}, \qquad \text{RCESF} = \
   year    = {2024},
   publisher = {Elsevier}
 }
+```
