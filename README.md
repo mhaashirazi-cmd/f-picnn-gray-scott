@@ -1,8 +1,8 @@
-# Coupled 2D Gray–Scott Reaction–Diffusion with a 2-Channel f-PICNN
+# Physics-Informed Convolutional Neural Networks for the 2D Coupled Gray–Scott System: Accuracy and Efficiency
 
 An unsupervised, physics-informed convolutional neural network (**f-PICNN**) extension for solving **coupled 2D reaction–diffusion PDEs**, benchmarked against a **Vanilla PINN** baseline and a **4th-order Runge–Kutta Finite Difference (RK4 FDM)** reference solver.
 
-> **Novelty:** Directly addresses an explicitly stated limitation in Yuan et al. (*JCP*, 2024)—extending *f-PICNN* from single scalar PDEs to a **2-channel coupled PDE system** (`[u, v]`) using a `[2, 32, 64, 128, 256, 64, 2]` NCU architecture, circular (periodic) boundary padding, and RK4 time marching.
+> **Novelty:** Directly addresses an explicitly stated limitation in Yuan et al. (*JCP*, 2024)—extending *f-PICNN* from single scalar PDEs to a **2-channel coupled PDE system** (`[u, v]`) using a `[2, 32, 64, 128, 256, 64, 2]` Nonlinear convolution unit (NCU) architecture, circular (periodic) boundary padding, and RK4 time marching.
 
 ---
 
@@ -14,7 +14,7 @@ $$\frac{\partial v}{\partial t} = D_v \nabla^2 v + u v^2 - (F + k)v$$
 
 | Parameter | Value | Description |
 | :--- | :---: | :--- |
-| $D_u, D_v$ | $0.16,\; 0.08$ | Diffusion coefficients |
+| $D_u, D_v$ | $0.16\; 0.08$ | Diffusion coefficients |
 | $F$ | $0.035$ | Feed rate (Spots / Mitosis regime) |
 | $k$ | $0.060$ | Kill rate |
 | Grid $N \times N$ | $64 \times 64$ | Uniform 2D domain ($\Delta x = 1.0$) |
