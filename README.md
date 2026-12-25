@@ -2,7 +2,7 @@
 
 An unsupervised, physics-informed convolutional neural network (**f-PICNN**) extension for solving **coupled 2D reaction–diffusion PDEs**, benchmarked against a **Vanilla PINN** baseline and a **4th-order Runge–Kutta Finite Difference (RK4 FDM)** reference solver.
 
-> **Novelty:** Directly addresses an explicitly stated limitation in Yuan et al. (*JCP*, 2024)—extending *f-PICNN* from single scalar PDEs to a **2-channel coupled PDE system** (`[u, v]`) using a `[2, 32, 64, 128, 256, 64, 2]`. Nonlinear convolution unit (NCU) architecture, circular (periodic) boundary padding, and RK4 time marching.
+> **Novelty:** Directly addresses an explicitly stated limitation in Yuan et al. (*JCP*, 2024)—extending *f-PICNN* from single scalar PDEs to a **2-channel coupled PDE system** (`[u, v]`) using a `[2, 32, 64, 128, 256, 64, 2]`, Nonlinear convolution unit (NCU) architecture, circular (periodic) boundary padding, and RK4 time marching.
 
 ---
 
