@@ -66,8 +66,6 @@ $$\text{RCC} = \frac{T_{\text{model}}}{T_{\text{PINN}}}, \qquad \text{RCESF} = \
 ```text
 .
 ├── README.md
-├── gray_scott_fpicnn_full_benchmark.py    # PyTorch GPU benchmark (RK4 FDM, PINN, f-PICNN Euler/RK4)
-├── gray_scott_jupyterlite.ipynb           # Pure-NumPy interactive browser demo (JupyterLite)
-├── gray_scott_benchmark_comparison.png    # 3x3 RdBu_r comparison plot
-├── gray_scott_results.png                 # 2000-step Turing pattern evolution
+├── code.py    # PyTorch GPU benchmark (RK4 FDM, PINN, f-PICNN Euler/RK4)
+├── graphs.png # 3x3 RdBu_r comparison plot
 └── requirements.txt
