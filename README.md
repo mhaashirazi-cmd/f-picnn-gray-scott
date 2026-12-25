@@ -1,4 +1,4 @@
-# Physics-Informed Convolutional Neural Networks for the 2D Coupled Gray–Scott System: Accuracy and Efficiency
+# Physics-Informed Convolutional Neural Network for Two-Dimensional Coupled Gray–Scott System: Accuracy and Efficiency
 
 An unsupervised, physics-informed convolutional neural network (**f-PICNN**) extension for solving **coupled 2D reaction–diffusion PDEs**, benchmarked against a **Vanilla PINN** baseline and a **4th-order Runge–Kutta Finite Difference (RK4 FDM)** reference solver.
 
